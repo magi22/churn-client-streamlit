@@ -31,11 +31,11 @@ Pour refaire l'analyse et l'entraînement, ouvrir `Projet_Churn_ANN.ipynb`.
 ```
 ├── app.py                      # application Streamlit
 ├── Projet_Churn_ANN.ipynb      # analyse, entraînement, évaluation
-├── Churn_Modelling (1).csv     # données
+├── Churn_Modelling.csv         # données
 ├── preprocess.joblib           # prétraitement sauvegardé
 ├── mlp_model.joblib            # modèle sauvegardé
 ├── requirements.txt
-├── deep-learning-project (1).pdf  # énoncé du devoir
+├── deep-learning-project.pdf      # énoncé du devoir
 └── docs/                       # captures d'écran
 ```
 
