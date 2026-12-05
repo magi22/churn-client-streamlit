@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environnements
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit : les secrets ne quittent jamais la machine
+.streamlit/secrets.toml
+
+# Système
+.DS_Store
+Thumbs.db
