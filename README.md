@@ -24,7 +24,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Pour refaire l'analyse et l'entraînement, ouvrir `Projet_Churn_ANN.ipynb`.
+Pour refaire l'analyse et l'entraînement : `pip install -r requirements-notebook.txt` (ajoute Matplotlib et TensorFlow), puis ouvrir `Projet_Churn_ANN.ipynb`.
 
 ## Structure
 
@@ -34,7 +34,8 @@ Pour refaire l'analyse et l'entraînement, ouvrir `Projet_Churn_ANN.ipynb`.
 ├── Churn_Modelling.csv         # données
 ├── preprocess.joblib           # prétraitement sauvegardé
 ├── mlp_model.joblib            # modèle sauvegardé
-├── requirements.txt
+├── requirements.txt            # application
+├── requirements-notebook.txt   # notebook : Matplotlib, TensorFlow
 ├── deep-learning-project.pdf      # énoncé du devoir
 └── docs/                       # captures d'écran
 ```
@@ -45,6 +46,6 @@ Projet de Mario-Giovani ADUAYI-AKUE (Phlorisse) — [GitHub](https://github.com/
 
 **Customer churn prediction.** A neural network (scikit-learn MLP, 32-16 hidden units) estimates the probability that a bank customer leaves, trained on the 10,000-row Churn_Modelling dataset after exploratory analysis and preprocessing (scaling, one-hot encoding, stratified 80/20 split). On the test set (threshold 0.5): accuracy 0.86, ROC-AUC 0.84. A Streamlit app takes a customer profile and returns the churn probability with a risk message.
 
-Run: `pip install -r requirements.txt` then `streamlit run app.py`.
+Run: `pip install -r requirements.txt` then `streamlit run app.py`. For the notebook: `pip install -r requirements-notebook.txt`.
 
 </details>
