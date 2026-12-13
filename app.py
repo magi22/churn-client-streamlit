@@ -23,9 +23,13 @@ if not os.path.exists(MODEL_PATH):
     st.error("❌ Fichier mlp_model.joblib introuvable dans le dépôt.")
     st.stop()
 
-# Chargement
-preprocess = joblib.load(PREPROCESS_PATH)
-model = joblib.load(MODEL_PATH)
+# Chargement (mis en cache : Streamlit relance tout le script à chaque interaction,
+# sans cache_resource les fichiers .joblib seraient relus à chaque clic/slider)
+@st.cache_resource
+def load_artifacts(preprocess_path, model_path):
+    return joblib.load(preprocess_path), joblib.load(model_path)
+
+preprocess, model = load_artifacts(PREPROCESS_PATH, MODEL_PATH)
 
 # =========================
 # Interface Streamlit
