@@ -10,6 +10,7 @@ test ne le signale.
 import os
 from unittest.mock import MagicMock, patch
 
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 APP_PATH = os.path.join(os.path.dirname(__file__), "app.py")
@@ -28,6 +29,7 @@ def _fake_load(proba_churn):
 
 
 def _run_with_proba(proba_churn):
+    st.cache_resource.clear()  # app.py met le modèle en cache : sans ça, le faux modèle du test précédent resterait
     with patch("joblib.load", side_effect=_fake_load(proba_churn)):
         at = AppTest.from_file(APP_PATH)
         at.run(timeout=15)
